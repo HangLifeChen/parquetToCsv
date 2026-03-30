@@ -25,8 +25,8 @@ func TestS3DownloadServer(t *testing.T) {
 
 	// S3 路径: s3://nebulai-agent-hub-lab/nebulai330/nebulaiport2/nebulai_II/nebulai_II.countries/1/
 	bucket := "nebulai-agent-hub-lab"
-	prefix := "nebulai330/nebulaiport2/nebulai_II/nebulai_II.countries/1/"
-	localDir := "./nebulai_II.countries"
+	prefix := "nebulai330/nebulaiport2/nebulai_II"
+	localDir := "/Volumes/Untitled/nebulaiII"
 
 	// 创建一个带有10分钟超时的 context
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
@@ -44,9 +44,9 @@ func TestS3DownloadServer(t *testing.T) {
 	client := s3.NewFromConfig(cfg)
 
 	// 创建本地目录
-	if err := os.MkdirAll(localDir, 0755); err != nil {
-		t.Fatalf("无法创建本地目录: %v", err)
-	}
+	// if err := os.MkdirAll(localDir, 0755); err != nil {
+	// 	t.Fatalf("无法创建本地目录: %v", err)
+	// }
 
 	// 列出 S3 文件夹中的所有对象
 	listInput := &s3.ListObjectsV2Input{
@@ -105,14 +105,12 @@ func downloadFile(ctx context.Context, client *s3.Client, bucket, key, localPath
 		Bucket: aws.String(bucket),
 		Key:    aws.String(key),
 	}
-
 	// 获取对象
 	result, err := client.GetObject(ctx, input)
 	if err != nil {
 		return fmt.Errorf("获取对象失败: %w", err)
 	}
 	defer result.Body.Close()
-
 	// 创建本地文件
 	file, err := os.Create(localPath)
 	if err != nil {
