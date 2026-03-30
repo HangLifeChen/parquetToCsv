@@ -17,6 +17,7 @@ import (
 // 配置结构体
 
 // go test -v -timeout 15m -run TestS3DownloadServer
+// AmazonS3FullAccess
 func TestS3DownloadServer(t *testing.T) {
 	ctx := context.Background()
 	// 加载 .env 文件
